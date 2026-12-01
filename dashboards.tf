@@ -835,26 +835,31 @@ module "wallet" {
 ### Status List ###
 
 module "crs_backend_api_gateway" {
+  count  = local.is_production ? 1 : 0 # Only create in production
   source = "./modules/dashboard"
   path   = "crs/crs-backend-api-gateway.json"
 }
 
 module "crs_backend_business_metrics" {
+  count  = local.is_production ? 1 : 0 # Only create in production
   source = "./modules/dashboard"
   path   = "crs/crs-backend-business-metrics.json"
 }
 
 module "crs_backend_custom_metrics" {
+  count  = local.is_production ? 1 : 0 # Only create in production
   source = "./modules/dashboard"
   path   = "crs/crs-backend-custom-metrics.json"
 }
 
 module "crs_backend_lambda" {
+  count  = local.is_production ? 1 : 0 # Only create in production
   source = "./modules/dashboard"
   path   = "crs/crs-backend-lambda.json"
 }
 
 module "crs_backend_publishing_pipe" {
+  count  = local.is_production ? 1 : 0 # Only create in production
   source = "./modules/dashboard"
   path   = "crs/crs-backend-publishing-pipe.json"
 }
